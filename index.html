@@ -60,7 +60,7 @@ h1{font-size:22px;font-weight:600;line-height:1.2;color:var(--ol);text-align:cen
   <div id="intro-scene"></div>
   <div style="padding:16px 4px 0">
     <h1>Sirli kutubxonadan o‘z buyumingizni toping</h1>
-    <p class="sub" id="intro-sub">15 ta savolga javob bering va kutubxona sizga mos buyumni ochib beradi</p>
+    <p class="sub" id="intro-sub">15 ta savolga o‘zingiz haqingizda javob bering va kutubxona sizga mos buyumni ochib beradi</p>
   </div>
   <div class="gap"></div>
   <button class="btn b-ol" id="go"><i class="ti ti-book-2"></i><span id="go-t">Kutubxonaga sayohat</span></button>
@@ -231,7 +231,7 @@ const Q=[
 ["Qaysi gul bo'lardingiz?",[["violet","Binafsha: barglar orasida yashirinib o'sadi","s"],["sunflower","Kungaboqar: kun bo'yi quyoshni kuzatadi","k"],["chamomile","Moychechak: hammaga iliqlik ulashadi","i"],["dandelion","Qoqio't: shamol qayerga olib borsa, o'sha yerga","e"],["lotus","Nilufar: suv ustida, o'z dunyosida ochiladi","j"]]],
 ["Kutubxonada 5 ta sehrli eshik bor. Qaysi biriga kirardingiz?",[["tree","O'rmonga olib boruvchi eshik","s"],["scope","Shifti yulduzli osmonga ochiladigan xona","k"],["fire","Kamin yonib turgan, choy qaynab turgan xona","i"],["wave","Dengizga ochiladigan xona","e"],["artmusic","Devorlari tirik rasm va musiqaga to'la xona","j"]]],
 ["Do'stingiz sizni uchrashuvga chaqirdi. Qayerga borardingiz?",[["bench","Parkka, jimgina sayr qilgani","s"],["museum","Muzeyga","k"],["coffee","Qahvaxonaga","i"],["wheel","Sayilgohga","e"],["vase","Rasm yoki kulolchilik ustaxonasiga","j"]]],
-["Qaysi kiyinish uslubi sizga yaqin?",[["tee","Oddiy va qora rangda","s"],["shirt","Klassik va tartibli","k"],["sweater","Yumshoq sviter va kardigan","i"],["shoe","Sport uslubi","e"],["beret","Vintaj, retro","j"]]],
+["Uchrashuvga qaysi uslubda kiyingan yigit (do'st) kelsa, sizga yoqadi?",[["tee","Oddiy, qora rangda","s"],["shirt","Klassik: ko'ylak va shim, tartibli","k"],["sweater","Yumshoq sviter yoki kardigan kiygan","i"],["shoe","Sport uslubida","e"],["beret","Vintaj, retro uslubda","j"]]],
 ["Agar maktub yozish imkoni bo'lsa, kimga yozardingiz?",[["hourglass","O'tmishdagi o'zimga","s"],["starbook","Meni hayratga solgan, lekin tanimagan insonga","k"],["heartmail","Yonimda bo'lmagan insonga","i"],["sunrise","Kelajakdagi o'zimga","e"],["balloonmail","Hech kimga. Maktubni havo shariga bog'lab uchirardim","j"]]]
 ];
 
@@ -471,7 +471,7 @@ $('go').onclick=()=>{if(MYP){HOST&&HOST!=ME.id?openLib(HOST):renderResult()}else
  if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#FBF6DF');tg.setBackgroundColor('#FBF6DF')}catch(e){}}
  show('s-intro');
  try{MYP=await DB.profile(ME.id);if(HOST&&HOST!=ME.id)HOSTP=await DB.profile(HOST)}catch(e){console.error(e)}
- if(HOSTP){$('intro-sub').textContent=HOSTP.name+uz(" sizni o'z sirli kutubxonasiga taklif qildi. 15 ta savolga javob bering va u yerda o'z buyumingizni qoldiring")}
+ if(HOSTP){$('intro-sub').textContent=HOSTP.name+uz(" sizni o'z sirli kutubxonasiga taklif qildi. Savollarga uning emas, o'zingiz haqingizda javob bering, shunda kutubxonada sizning buyumingiz paydo bo'ladi")}
  if(MYP){$('go-t').textContent=uz(HOST&&HOST!=ME.id?"Kutubxonaga kirish":"Kutubxonamga kirish");
   if(HOST&&HOST!=ME.id){try{await DB.join(HOST,ME.id)}catch(e){console.error(e)}}}
 })();
