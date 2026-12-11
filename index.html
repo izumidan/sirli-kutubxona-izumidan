@@ -23,6 +23,7 @@ html,body{background:var(--bg);color:var(--ol2);font-family:'Fredoka',system-ui,
 .scene{width:100%;border-radius:18px;display:block}
 h1{font-size:22px;font-weight:600;line-height:1.2;color:var(--ol);text-align:center}
 .sub{font-size:13px;text-align:center;line-height:1.4;margin-top:8px}
+.note{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px auto 0;padding:9px 14px;border-radius:14px;background:#f7eab0;color:var(--ol);font-size:13px;font-weight:600;line-height:1.35;text-align:center;max-width:330px}
 .top{display:flex;justify-content:space-between;font-size:12px}
 .bar{height:6px;background:var(--lg);border-radius:3px;margin:6px 0 16px}.bar div{height:6px;background:#f2c94c;border-radius:3px;transition:width .3s}
 .q{font-size:18px;font-weight:600;line-height:1.25;margin-bottom:14px}
@@ -60,7 +61,8 @@ h1{font-size:22px;font-weight:600;line-height:1.2;color:var(--ol);text-align:cen
   <div id="intro-scene"></div>
   <div style="padding:16px 4px 0">
     <h1>Sirli kutubxonadan o‘z buyumingizni toping</h1>
-    <p class="sub" id="intro-sub">15 ta savolga o‘zingiz haqingizda javob bering va kutubxona sizga mos buyumni ochib beradi</p>
+    <p class="sub" id="intro-sub">15 ta savolga javob bering va kutubxona sizga mos buyumni ochib beradi</p>
+    <div class="note" id="intro-note"><i class="ti ti-user-heart"></i><span>Savollarga faqat o‘zingiz haqingizda javob bering. Havolani kim yuborganidan qat’i nazar, javoblaringiz aynan sizning buyumingizni topadi.</span></div>
   </div>
   <div class="gap"></div>
   <button class="btn b-ol" id="go"><i class="ti ti-book-2"></i><span id="go-t">Kutubxonaga sayohat</span></button>
@@ -466,13 +468,17 @@ async function openLib(owner){document.body.style.background='var(--bg)';if(tg&&
 $('l-inv').onclick=invite;$('l-own').onclick=()=>openLib(ME.id);$('l-me').onclick=()=>renderResult();
 
 // Boshlash
-$('go').onclick=()=>{if(MYP){HOST&&HOST!=ME.id?openLib(HOST):renderResult()}else{show('s-quiz');renderQ()}};
+let READY=false,LOADERR=false;
+$('go').onclick=()=>{if(LOADERR){location.reload();return}if(!READY)return;if(MYP){HOST&&HOST!=ME.id?openLib(HOST):renderResult()}else{show('s-quiz');renderQ()}};
+function goState(t,ok){$('go-t').textContent=uz(t);$('go').style.opacity=ok?1:.6}
 (async function init(){
  if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#FBF6DF');tg.setBackgroundColor('#FBF6DF')}catch(e){}}
- show('s-intro');
- try{MYP=await DB.profile(ME.id);if(HOST&&HOST!=ME.id)HOSTP=await DB.profile(HOST)}catch(e){console.error(e)}
- if(HOSTP){$('intro-sub').textContent=HOSTP.name+uz(" sizni o'z sirli kutubxonasiga taklif qildi. Savollarga uning emas, o'zingiz haqingizda javob bering, shunda kutubxonada sizning buyumingiz paydo bo'ladi")}
- if(MYP){$('go-t').textContent=uz(HOST&&HOST!=ME.id?"Kutubxonaga kirish":"Kutubxonamga kirish");
+ show('s-intro');goState("Kutubxona ochilmoqda…",false);
+ if(SUPABASE_URL&&SUPABASE_ANON_KEY&&!window.supabase){LOADERR=true;goState("Ulanib bo'lmadi. Qayta urinish",true);return}
+ try{MYP=await DB.profile(ME.id);if(HOST&&HOST!=ME.id)HOSTP=await DB.profile(HOST)}catch(e){console.error(e);LOADERR=true;goState("Ulanib bo'lmadi. Qayta urinish",true);return}
+ READY=true;goState("Kutubxonaga sayohat",true);
+ if(HOSTP){$('intro-sub').textContent=HOSTP.name+uz(" sizni o'z sirli kutubxonasiga taklif qildi. 15 ta savolga javob bering va u yerda o'z buyumingizni qoldiring")}
+ if(MYP){$('intro-note').style.display='none';$('go-t').textContent=uz(HOST&&HOST!=ME.id?"Kutubxonaga kirish":"Kutubxonamga kirish");
   if(HOST&&HOST!=ME.id){try{await DB.join(HOST,ME.id)}catch(e){console.error(e)}}}
 })();
 </script>
